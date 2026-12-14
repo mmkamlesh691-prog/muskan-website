@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Writer's Studio</title><meta name="description" content="A personal publishing house.">
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Instrument+Sans:wght@400;600&family=Caveat:wght@600&family=Lora:ital@0;1&family=Fraunces:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{--accent:#c99a2e;--hf:'Young Serif',serif}
+[data-theme=light]{--paper:#fbf9f3;--ink:#241f1a;--desk:#1d3a34;--mut:#6d655a;--card:#fff}
+[data-theme=dark]{--paper:#17181c;--ink:#ebe6da;--desk:#0f1f1c;--mut:#9a9488;--card:#202228}
+[data-theme=sepia]{--paper:#efe2c4;--ink:#3b2d1a;--desk:#3b3a28;--mut:#76653f;--card:#f6ebd1}
+*{box-sizing:border-box}body{margin:0;background:var(--paper) radial-gradient(#0000000b 1px,transparent 1px) 0 0/5px 5px;color:var(--ink);font:17px/1.6 'Instrument Sans',sans-serif}
+a{color:inherit}h1,h2,h3{font-family:var(--hf);line-height:1.2;font-weight:400}h1{font-size:clamp(2.2rem,6vw,4rem);margin:.2em 0}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1040px;margin:auto;padding:24px 18px}.narrow{max-width:560px}
+header{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;padding:12px 18px;background:var(--desk);color:#f3ecdc}
+header a,header button,header select{color:inherit;text-decoration:none;background:none;border:0;font:inherit;cursor:pointer}
+header select{background:#0003;border-radius:6px;padding:2px}header .sp{flex:1}
+.btn{display:inline-block;background:var(--accent);color:#1b1b1b;border:0;border-radius:999px;padding:8px 18px;font:600 1rem 'Instrument Sans';cursor:pointer;text-decoration:none}
+.btn.ghost{background:none;border:1px solid currentColor;color:inherit}
+input,select,textarea{font:inherit;color:var(--ink);background:var(--card);border:1px solid #8884;border-radius:8px;padding:8px 10px;max-width:100%}
+textarea{width:100%;min-height:90px}.frm{display:grid;gap:10px}.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.hand{font:600 1.7rem Caveat,cursive;margin:0;color:var(--accent)}
+.desk{background:radial-gradient(circle at 70% 20%,#ffffff1c,transparent 55%),var(--desk);color:#f3ecdc}
+.dk{display:grid;gap:30px;grid-template-columns:1fr 1.1fr;align-items:center;padding:50px 18px}
+.dk img{width:90px;height:90px;border-radius:50%;object-fit:cover;border:3px solid var(--accent)}
+.stack{display:flex;flex-direction:column}
+.nb{display:block;text-decoration:none;color:#fff;background:var(--c);border-radius:6px 14px 14px 6px;padding:14px 20px 14px 38px;margin:-6px 0 0 calc(var(--i)*14px);width:min(100%,460px);
+ transform:rotate(calc((var(--i) - 2)*1.3deg));box-shadow:inset 16px 0 0 #0004,0 8px 16px #0006;transition:transform .2s}
+.nb:hover{transform:translateY(-6px)}.nb b{display:block;font:600 1.6rem Caveat,cursive}.nb span{font-size:.85rem;opacity:.85}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.chip{border:1px solid currentColor;background:none;color:inherit;border-radius:999px;padding:4px 14px;cursor:pointer;font:inherit;text-transform:capitalize}.chip.on{background:var(--accent);color:#1b1b1b;border-color:var(--accent)}
+.lst{display:grid;gap:22px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));margin:18px 0}
+.lst.list{grid-template-columns:1fr}.lst.list .card{flex-direction:row}.lst.list .card img,.lst.list .ph{width:160px;aspect-ratio:1;flex:none}
+.lst.magazine .card:first-child{grid-column:1/-1}.lst.magazine .card:first-child img,.lst.magazine .card:first-child .ph{aspect-ratio:21/9}
+.card{display:flex;flex-direction:column;background:var(--card);text-decoration:none;box-shadow:0 2px 0 #0002,0 10px 20px #0001;border-radius:4px;overflow:hidden}
+.card img,.ph{width:100%;aspect-ratio:16/10;object-fit:cover}.ph{display:grid;place-items:center;font:4rem var(--hf);color:#fff8}
+.cb{padding:12px 16px}.cb small{display:flex;flex-wrap:wrap;gap:4px 12px;color:var(--mut)}.cb h3{margin:.2em 0;font-size:1.3rem}.cb p{margin:0;color:var(--mut)}
+#pb{position:fixed;top:0;left:0;height:4px;background:var(--accent);width:0;z-index:9}
+.tools{position:sticky;top:0;z-index:5;background:var(--paper);display:flex;flex-wrap:wrap;gap:6px;padding:8px 0;border-bottom:1px solid #8883}
+.tools button,.et button{background:var(--card);color:var(--ink);border:1px solid #8885;border-radius:6px;padding:4px 10px;cursor:pointer;font:inherit}
+.art{font-size:var(--fs,19px);font-family:Lora,serif;line-height:1.8;max-width:680px;margin:auto}.art.sans{font-family:'Instrument Sans',sans-serif}
+.art img,.art video{max-width:100%}.art iframe{width:100%;aspect-ratio:16/9;border:0}.art blockquote{border-left:4px solid var(--accent);margin:1em 0;padding-left:1em;font-style:italic}
+.toc{font-size:.9rem;color:var(--mut)}.toc a{display:block}.ed{min-height:300px;background:var(--card);border:1px solid #8885;border-radius:8px;padding:14px}
+.ed img{max-width:100%}.et{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.cal{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,13px);gap:3px}.cal i{width:13px;height:13px;background:#8883;border-radius:2px}
+table{width:100%;border-collapse:collapse}td,th{padding:6px;border-bottom:1px solid #8883;text-align:left}
+footer{background:var(--desk);color:#f3ecdc;padding:30px 18px;text-align:center}
+@media(max-width:760px){.dk{grid-template-columns:1fr}.lst.list .card{flex-direction:column}.lst.list .card img,.lst.list .ph{width:100%;aspect-ratio:16/10}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<div id="pb"></div><div id="app"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js" async></script>
+<script>
+const $=(s,r=document)=>r.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KEY='ws1',UK='ws1u',MOODS=['calm','curious','nostalgic','motivated'],PAL=['#2d4a6b','#8a3b3b','#a07a1c','#4f7a5a','#6b4a7a'];
+const ld=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch{return d}};
+const now=Date.now(),day=864e5,iso=n=>new Date(now-n*day).toISOString();
+let S=ld(KEY,null),U=ld(UK,{theme:null,size:19,sans:false,bm:[],react:{},prog:{},last:null});
+if(!S)S={pw:'',site:{name:"Writer's Studio",tag:'Stories, poems and notes from my desk.',author:'Your Name',photo:'',about:'I write about the small things that stay with us. Replace this text from the Studio.',email:'',social:'',accent:'#c99a2e',font:'Young Serif',layout:'cards',theme:'light',showMood:true,showLatest:true,showAbout:true},subs:[],comments:[],
+posts:[
+{id:'a1',title:'The Last Train Home',sum:'A short story about a missed connection and a kind stranger.',cat:'Story',tags:'train,night',mood:'nostalgic',series:'Travel Diaries',lang:'English',status:'published',at:'',cover:'',pw:'',seoT:'',seoD:'',date:iso(2),pin:true,v:[],rx:{like:0,love:0,inspire:0},body:'<h2>Platform nine</h2><p>The board flickered, and the last train home slid quietly off the map. Meera stood with her bag and her thoughts, until a stranger offered half a sandwich and a seat.</p><h2>The long way</h2><p>They talked until the sky turned the colour of weak tea. Some journeys are only useful because they go wrong.</p>'},
+{id:'a2',title:'Small Mercies',sum:'A poem for slow mornings.',cat:'Poem',tags:'morning',mood:'calm',series:'Poems of 2026',lang:'English',status:'published',at:'',cover:'',pw:'',seoT:'',seoD:'',date:iso(6),v:[],rx:{like:0,love:0,inspire:0},body:'<p>Tea cools beside the window,<br>the day has not asked for anything yet.<br>I keep it that way a little longer.</p>'},
+{id:'a3',title:'How to Start Writing Again',sum:'Five gentle ways to return to the page.',cat:'Article',tags:'habit,craft',mood:'motivated',series:'',lang:'English',status:'published',at:'',cover:'',pw:'',seoT:'',seoD:'',date:iso(12),v:[],rx:{like:0,love:0,inspire:0},body:'<h2>Lower the bar</h2><p>Write badly for ten minutes. Nobody is watching.</p><h2>Keep a streak</h2><p>The Studio shows a calendar of the days you published. It is quietly motivating.</p><blockquote>A bad page can be fixed. A blank page cannot.</blockquote>'}]};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{alert('Storage is full. Export a backup and use smaller images.')}};
+const su=()=>{try{localStorage.setItem(UK,JSON.stringify(U))}catch{}};
+const h=s=>{let x=5381;for(const c of s)x=(x*33^c.charCodeAt(0))>>>0;return x.toString(36)};
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+const live=p=>p.status==='published'||(p.status==='scheduled'&&p.at&&new Date(p.at)<=new Date());
+const posts=()=>S.posts.filter(live),byDate=(a,b)=>new Date(b.date)-new Date(a.date);
+const words=t=>(t.replace(/<[^>]+>/g,' ').match(/\S+/g)||[]).length,mins=p=>Math.max(1,Math.round(words(p.body)/200));
+const fd=d=>d?new Date(d).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'}):'';
+const col=c=>PAL[parseInt(h(c||'x'),36)%PAL.length];
+const theme=()=>U.theme||S.site.theme;
+let admin=false,M='',OK={},P,T,R,AC,mus;
+
+function clean(html){const d=new DOMParser().parseFromString(html,'text/html');
+ d.querySelectorAll('script,style,object,embed,link,meta,form,base').forEach(n=>n.remove());
+ d.querySelectorAll('iframe').forEach(n=>{if(!/^https:\/\/((www\.)?youtube(-nocookie)?\.com|player\.vimeo\.com)\//.test(n.getAttribute('src')||''))n.remove()});
+ d.querySelectorAll('*').forEach(n=>[...n.attributes].forEach(a=>{const k=a.name.toLowerCase(),v=a.value.trim().toLowerCase();
+  if(k.startsWith('on')||k==='srcdoc'||k==='style'||((k==='href'||k==='src')&&/^(javascript|vbscript|data:text)/.test(v)))n.removeAttribute(a.name)}));
+ return d.body.innerHTML}
+function ids(html){const d=new DOMParser().parseFromString(html,'text/html'),toc=[];
+ d.querySelectorAll('h1,h2,h3').forEach((n,i)=>{n.id='s'+i;toc.push(`<a href="#" onclick="document.getElementById('s${i}').scrollIntoView({behavior:'smooth'});return false">${esc(n.textContent)}</a>`)});
+ return{html:d.body.innerHTML,toc:toc.join('')}}
+function resize(file,max){return new Promise(r=>{const i=new Image();i.onload=()=>{const k=Math.min(1,max/i.width),c=document.createElement('canvas');c.width=i.width*k;c.height=i.height*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);r(c.toDataURL('image/jpeg',.8))};i.src=URL.createObjectURL(file)})}
+
+const card=p=>`<a class="card" href="#/read/${p.id}">${p.cover?`<img loading="lazy" src="${p.cover}" alt="">`:`<div class="ph" style="background:${col(p.cat)}">${esc((p.title||'?')[0])}</div>`}<div class="cb"><small><span>${esc(p.cat)}</span><span>${mins(p)} min read</span><span>${fd(p.date)}</span>${p.pw?'<span>Private</span>':''}</small><h3>${esc(p.title)}</h3><p>${esc(p.sum)}</p></div></a>`;
+const list=L=>`<div class="lst ${S.site.layout==='cards'?'':S.site.layout}">${L.map(card).join('')}</div>`;
+
+function home(){const L=posts().sort(byDate),s=S.site,wk=L.find(p=>p.pin);
+ return `<section class="desk"><div class="wrap dk"><div>${s.photo?`<img src="${s.photo}" alt="${esc(s.author)}">`:''}<p class="hand">${esc(s.author)}</p><h1>${esc(s.name)}</h1><p>${esc(s.tag)}</p><a class="btn" href="#/library">Open the library</a></div>
+ <div class="stack">${L.slice(0,5).map((p,i)=>`<a class="nb" style="--c:${col(p.cat)};--i:${i}" href="#/read/${p.id}"><b>${esc(p.title)}</b><span>${esc(p.cat)}, ${mins(p)} min</span></a>`).join('')||'<p>Your notebooks will stack up here. Open the Studio to write your first piece.</p>'}</div></div></section>
+ <div class="wrap">${wk?`<h2>Piece of the week</h2><div class="lst">${card(wk)}</div>`:''}
+ ${s.showMood?`<h2>What do you feel like reading?</h2><div class="chips">${MOODS.map(m=>`<button class="chip ${M===m?'on':''}" onclick="setMood('${m}')">${m}</button>`).join('')}</div>${M?list(L.filter(p=>p.mood===M)):''}`:''}
+ ${s.showLatest?`<h2>Latest writing</h2>${list(L.slice(0,6))}`:''}
+ ${s.showAbout?`<h2>About me</h2><p style="max-width:640px">${esc(s.about)}</p><a href="#/about">More about me</a>`:''}</div>`}
+function setMood(m){M=M===m?'':m;route()}
+function lib(){const L=posts(),u=k=>[...new Set(L.map(p=>p[k]).filter(Boolean))];
+ const sel=(id,lab,o)=>`<select id="${id}" aria-label="${lab}" onchange="filt()"><option value="">${lab}</option>${o.map(x=>`<option>${esc(x)}</option>`).join('')}</select>`;
+ return `<div class="wrap"><h1>Library</h1><div class="row"><input id="q" type="search" placeholder="Search titles, tags or words" oninput="filt()">${sel('fc','All categories',u('cat'))}${sel('fs','All series',u('series'))}${sel('fy','All years',[...new Set(L.map(p=>new Date(p.date).getFullYear()))])}${sel('fl','All languages',u('lang'))}</div><div id="res">${list(L.sort(byDate))}</div></div>`}
+function filt(){const q=$('#q').value.toLowerCase(),c=$('#fc').value,s=$('#fs').value,y=$('#fy').value,l=$('#fl').value;
+ const L=posts().filter(p=>(!q||(p.title+p.sum+p.tags+p.cat+(p.pw?'':p.body.replace(/<[^>]+>/g,' '))).toLowerCase().includes(q))&&(!c||p.cat===c)&&(!s||p.series===s)&&(!y||String(new Date(p.date).getFullYear())===y)&&(!l||p.lang===l)).sort(byDate);
+ $('#res').innerHTML=L.length?list(L):'<p>No writing matches these filters.</p>'}
+function cols(){const g={};posts().sort(byDate).forEach(p=>(g[p.series||'Standalone pieces']??=[]).push(p));
+ return `<div class="wrap"><h1>Collections</h1>${Object.entries(g).map(([k,v])=>`<h2>${esc(k)}</h2>${list(v)}`).join('')||'<p>No collections yet. Add a series name to a piece.</p>'}</div>`}
+function about(){const s=S.site;return `<div class="wrap narrow">${s.photo?`<img src="${s.photo}" alt="" style="width:140px;border-radius:50%">`:''}<h1>About ${esc(s.author)}</h1><p>${esc(s.about)}</p>
+ <p>${s.social.split('\n').filter(x=>/^https?:/.test(x.trim().split(' ').pop())).map(x=>{const a=x.trim().split(' '),u=a.pop();return `<a href="${esc(u)}" rel="noopener" target="_blank">${esc(a.join(' ')||u)}</a>`}).join(' &nbsp; ')}</p>
+ <h2>Contact</h2><form class="frm" onsubmit="return contact(this)"><input name="n" placeholder="Your name" required><textarea name="m" placeholder="Your message" required></textarea><button class="btn">Send message</button></form></div>`}
+function contact(f){if(!S.site.email){alert('The site owner has not added an email address yet.');return false}
+ location.href=`mailto:${S.site.email}?subject=${encodeURIComponent('Message from '+f.n.value)}&body=${encodeURIComponent(f.m.value)}`;return false}
+
+function read(id){const p=S.posts.find(x=>x.id===id);if(!p||!(live(p)||admin))return '<div class="wrap"><p>This piece is not available.</p></div>';
+ if(p.pw&&!OK[id]&&!admin)return `<div class="wrap narrow"><h1>${esc(p.title)}</h1><p>This piece is private. Enter the password to read it.</p><form class="row" onsubmit="return unlock('${id}',this)"><input type="password" name="pw" required aria-label="Password"><button class="btn">Unlock</button></form></div>`;
+ U.last=id;su();document.title=p.seoT||p.title;const md=document.querySelector('meta[name=description]');md&&(md.content=p.seoD||p.sum);
+ const{html,toc}=ids(clean(p.body)),bm=U.bm.includes(id),cm=S.comments.filter(c=>c.post===id&&c.ok),rx=p.rx||{};
+ return `<div class="wrap"><div class="tools"><button onclick="setSize(-2)" aria-label="Smaller text">A-</button><button onclick="setSize(2)" aria-label="Larger text">A+</button><button onclick="toggleSans()">Serif or sans</button>${['light','dark','sepia'].map(t=>`<button onclick="setTheme('${t}')">${t}</button>`).join('')}<button onclick="listen()">Listen</button><button onclick="bookmark('${id}')">${bm?'Remove bookmark':'Bookmark'}</button><button onclick="copyLink()">Copy link</button><button onclick="shareIt('${esc(p.title)}')">Share</button><button onclick="qcard()">Make quote card</button></div>
+ <article class="art ${U.sans?'sans':''}" style="--fs:${U.size}px"><p class="hand">${esc(p.cat)}, ${mins(p)} min read, ${fd(p.date)}</p><h1>${esc(p.title)}</h1><p><i>${esc(p.sum)}</i></p>${p.cover?`<img src="${p.cover}" alt="">`:''}${toc?`<nav class="toc" aria-label="Contents"><b>Contents</b>${toc}</nav>`:''}${html}</article>
+ <div class="row" style="justify-content:center;margin:30px 0">${[['like','Like'],['love','Love'],['inspire','Inspiring']].map(([k,l])=>`<button class="chip ${U.react[id]===k?'on':''}" onclick="react('${id}','${k}')">${l} ${rx[k]||0}</button>`).join('')}</div>
+ <div class="narrow" style="margin:auto"><h2>Comments</h2>${cm.map(c=>`<p><b>${esc(c.name)}</b><br>${esc(c.text)}</p>`).join('')||'<p>No comments yet.</p>'}<form class="frm" onsubmit="return comment('${id}',this)"><input name="n" placeholder="Your name" required><textarea name="t" placeholder="Your comment. It appears after approval." required></textarea><button class="btn">Send comment</button></form></div></div>`}
+function unlock(id,f){if(h(f.pw.value)===S.posts.find(p=>p.id===id).pw){OK[id]=1;route()}else alert('Wrong password. Try again.');return false}
+const setSize=d=>{U.size=Math.max(14,Math.min(30,U.size+d));su();$('.art').style.setProperty('--fs',U.size+'px')};
+const toggleSans=()=>{U.sans=!U.sans;su();$('.art').classList.toggle('sans',U.sans)};
+const setTheme=t=>{U.theme=t;su();document.body.dataset.theme=t};
+function listen(){if(speechSynthesis.speaking){speechSynthesis.cancel();return}speechSynthesis.speak(new SpeechSynthesisUtterance($('.art').innerText))}
+function bookmark(id){U.bm=U.bm.includes(id)?U.bm.filter(x=>x!==id):[...U.bm,id];su();route()}
+const copyLink=()=>navigator.clipboard.writeText(location.href).then(()=>alert('Link copied'));
+const shareIt=t=>navigator.share?navigator.share({title:t,url:location.href}):copyLink();
+function react(id,k){const p=S.posts.find(x=>x.id===id);p.rx??={like:0,love:0,inspire:0};const o=U.react[id];if(o===k)return;if(o)p.rx[o]--;p.rx[k]++;U.react[id]=k;save();su();route()}
+function comment(id,f){S.comments.push({id:uid(),post:id,name:f.n.value,text:f.t.value,ok:false});save();f.reset();alert('Thanks! Your comment will appear after approval.');return false}
+function qcard(){const t=getSelection().toString().trim().slice(0,280);if(!t)return alert('Select a sentence in the article first.');
+ const c=document.createElement('canvas');c.width=c.height=1080;const x=c.getContext('2d');x.fillStyle='#1d3a34';x.fillRect(0,0,1080,1080);x.fillStyle=S.site.accent;x.fillRect(100,200,120,8);
+ x.fillStyle='#f3ecdc';x.font='italic 54px Georgia';let y=320,l='';t.split(' ').forEach(w=>{const n=l+w+' ';if(x.measureText(n).width>880){x.fillText(l,100,y);y+=76;l=w+' '}else l=n});x.fillText(l,100,y);
+ x.font='36px sans-serif';x.fillStyle=S.site.accent;x.fillText(S.site.author+', '+S.site.name,100,980);
+ const a=document.createElement('a');a.href=c.toDataURL('image/png');a.download='quote-card.png';a.click()}
+
+function dash(){if(!admin)return `<div class="wrap narrow"><h1>Studio</h1><p>${S.pw?'Enter your studio password.':'Choose a studio password. It stays on this device.'}</p><form class="row" onsubmit="return login(this)"><input type="password" name="pw" required minlength="4" aria-label="Password"><button class="btn">${S.pw?'Enter':'Set password'}</button></form></div>`;
+ const s=S.site,cnt={};S.posts.filter(live).forEach(p=>{const k=new Date(p.date).toDateString();cnt[k]=(cnt[k]||0)+1});
+ const cal=Array.from({length:140},(_,i)=>{const n=cnt[new Date(now-(139-i)*day).toDateString()]||0;return `<i title="${n} published" style="${n?'background:var(--accent)':''}"></i>`}).join('');
+ const f=(k,l,t='text')=>`<label>${l}<input type="${t}" value="${esc(s[k])}" oninput="set('${k}',this.value)"></label>`;
+ const ck=(k,l)=>`<label><input type="checkbox" ${s[k]?'checked':''} onchange="set('${k}',this.checked)"> ${l}</label>`;
+ const op=(k,l,o)=>`<label>${l} <select onchange="set('${k}',this.value)">${o.map(x=>`<option ${s[k]===x?'selected':''}>${x}</option>`).join('')}</select></label>`;
+ return `<div class="wrap"><h1>Studio</h1><div class="row"><a class="btn" href="#/edit/new">Write a new piece</a><button class="btn ghost" onclick="exp()">Export backup</button><label class="btn ghost">Import backup<input hidden type="file" accept=".json" onchange="impBk(this)"></label><button class="btn ghost" onclick="admin=false;route()">Log out</button></div>
+ <h2>Your pieces</h2><table><tr><th>Title</th><th>Status</th><th></th></tr>${[...S.posts].sort(byDate).map(p=>`<tr><td><a href="#/read/${p.id}">${esc(p.title||'Untitled')}</a></td><td>${p.status}</td><td><a href="#/edit/${p.id}">Edit</a> <button onclick="pin('${p.id}')">${p.pin?'Unpin':'Pin as piece of the week'}</button> <button onclick="del('${p.id}')">Delete</button></td></tr>`).join('')}</table>
+ <h2>Writing streak</h2><div class="cal" aria-label="Days published in the last 20 weeks">${cal}</div>
+ <h2>Customize the site</h2><div class="frm" style="max-width:560px">${f('name','Site name')}${f('tag','Tagline')}${f('author','Your name')}<label>Photo or logo<input type="file" accept="image/*" onchange="img(this)"></label>
+ <label>About text<textarea oninput="set('about',this.value)">${esc(s.about)}</textarea></label>${f('email','Contact email','email')}<label>Social links, one per line like: Instagram https://...<textarea oninput="set('social',this.value)">${esc(s.social)}</textarea></label>
+ <label>Theme color <input type="color" value="${s.accent}" oninput="set('accent',this.value)"></label>${op('font','Heading font',['Young Serif','Fraunces','Caveat','Lora'])}${op('layout','Layout',['cards','list','magazine'])}${op('theme','Default theme',['light','dark','sepia'])}
+ ${ck('showMood','Show mood shelf')}${ck('showLatest','Show latest writing')}${ck('showAbout','Show about section')}<div class="row"><button class="btn" onclick="save();alert('Saved')">Save changes</button><button class="btn ghost" onclick="location.reload()">Discard changes</button></div><p>Changes preview live. Save to keep them.</p></div>
+ <h2>Comments to review</h2>${S.comments.map(c=>`<p>${esc(c.name)}: ${esc(c.text)} ${c.ok?'(approved)':`<button onclick="appr('${c.id}')">Approve</button>`} <button onclick="delc('${c.id}')">Delete</button></p>`).join('')||'<p>None yet.</p>'}
+ <h2>Newsletter subscribers</h2><p>${S.subs.map(esc).join(', ')||'None yet.'}</p></div>`}
+function login(f){const v=f.pw.value;if(!S.pw){S.pw=h(v);save();admin=true}else if(h(v)===S.pw)admin=true;else alert('Wrong password. Try again.');route();return false}
+function set(k,v){S.site[k]=v;apply()}
+async function img(i){if(i.files[0]){S.site.photo=await resize(i.files[0],400);route()}}
+const pin=id=>{S.posts.forEach(p=>p.pin=p.id===id&&!p.pin);save();route()};
+const del=id=>{if(confirm('Delete this piece for good?')){S.posts=S.posts.filter(p=>p.id!==id);save();route()}};
+const appr=id=>{S.comments.find(c=>c.id===id).ok=true;save();route()},delc=id=>{S.comments=S.comments.filter(c=>c.id!==id);save();route()};
+function exp(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'}));a.download='writers-studio-backup.json';a.click()}
+async function impBk(i){if(i.files[0]&&confirm('Replace everything on this site with the backup?')){try{S=JSON.parse(await i.files[0].text());save();location.reload()}catch{alert('That file is not a valid backup.')}}}
+
+function editor(id){if(!admin)return dash();
+ P=S.posts.find(p=>p.id===id)||{id:uid(),title:'',sum:'',cat:'Essay',tags:'',mood:'',series:'',lang:'English',status:'draft',at:'',cover:'',pw:'',seoT:'',seoD:'',body:'',date:'',v:[],rx:{like:0,love:0,inspire:0}};
+ const i=(k,l,t='text')=>`<label>${l}<input id="f-${k}" type="${t}" value="${esc(P[k])}" oninput="auto()"></label>`;
+ const mb='onmousedown="event.preventDefault()"';
+ return `<div class="wrap"><a href="#/dash">Back to Studio</a><h1>${S.posts.includes(P)?'Edit piece':'New piece'}</h1><div class="frm">
+ ${i('title','Title')}<label>Short summary<textarea id="f-sum" oninput="auto()">${esc(P.sum)}</textarea></label>
+ <div class="row">${i('cat','Category')}${i('series','Series or collection')}${i('lang','Language')}${i('tags','Tags, comma separated')}
+ <label>Mood<select id="f-mood" onchange="auto()"><option value="">None</option>${MOODS.map(m=>`<option ${P.mood===m?'selected':''}>${m}</option>`).join('')}</select></label>
+ <label>Status<select id="f-status" onchange="auto()">${['draft','scheduled','published'].map(m=>`<option ${P.status===m?'selected':''}>${m}</option>`).join('')}</select></label>${i('at','Publish at (for scheduled)','datetime-local')}</div>
+ <label>Cover image<input type="file" accept="image/*" onchange="cover(this)"></label>${P.cover?`<img src="${P.cover}" alt="" style="max-width:200px">`:''}
+ <div class="row">${i('seoT','SEO title')}${i('seoD','SEO description')}<label>Private password (leave empty for public)<input id="f-pw" type="password" placeholder="${P.pw?'Password set. Type to change':''}" oninput="auto()"></label>${P.pw?`<button ${mb} onclick="P.pw='';auto();alert('This piece is now public')">Make public</button>`:''}</div>
+ <div class="et"><button ${mb} onclick="ex('bold')">Bold</button><button ${mb} onclick="ex('italic')">Italic</button><button ${mb} onclick="ex('formatBlock','h2')">Heading</button><button ${mb} onclick="ex('formatBlock','h3')">Subheading</button><button ${mb} onclick="ex('formatBlock','blockquote')">Quote</button><button ${mb} onclick="ex('formatBlock','p')">Paragraph</button><button ${mb} onclick="ex('insertUnorderedList')">Bullets</button><button ${mb} onclick="ex('insertOrderedList')">Numbers</button><button ${mb} onclick="lnk()">Link</button><button ${mb} onclick="insVid()">Video</button>
+ <label class="btn ghost">Image<input hidden type="file" accept="image/*" onchange="insImg(this)"></label><label class="btn ghost">Upload .docx or .txt<input hidden type="file" accept=".docx,.txt,.md" onchange="imp(this)"></label></div>
+ <div id="ed" class="ed" contenteditable="true" role="textbox" aria-label="Write your piece" aria-multiline="true" oninput="auto()" onkeyup="selr()" onmouseup="selr()">${P.body||'<p><br></p>'}</div>
+ <p id="wc"></p><p id="st" role="status"></p><div class="row"><button class="btn" onclick="fin(0)">Save version</button><button class="btn" onclick="fin(1)">Publish now</button><button class="btn ghost" onclick="fin(2)">Preview</button></div>
+ <h2>Version history</h2>${(P.v||[]).map((v,k)=>`<p>${new Date(v.t).toLocaleString()} <button onclick="restore(${k})">Restore</button></p>`).join('')||'<p>Saved versions appear here.</p>'}</div></div>`}
+function collect(){const g=k=>$('#f-'+k).value;Object.assign(P,{title:g('title'),sum:g('sum'),cat:g('cat'),tags:g('tags'),mood:g('mood'),series:g('series'),lang:g('lang'),status:g('status'),at:g('at'),seoT:g('seoT'),seoD:g('seoD'),body:clean($('#ed').innerHTML)});
+ if(g('pw'))P.pw=h(g('pw'));if(!P.date&&(P.title||P.status!=='draft'))P.date=new Date().toISOString();
+ if(!S.posts.includes(P)&&(P.title||words(P.body)))S.posts.push(P)}
+function auto(){clearTimeout(T);const w=words($('#ed').innerHTML);$('#wc').textContent=`${w} words, about ${Math.max(1,Math.round(w/200))} min read`;
+ T=setTimeout(()=>{collect();save();$('#st').textContent='Draft saved at '+new Date().toLocaleTimeString()},1200)}
+function fin(m){collect();if(m===1){P.status='published';P.date=P.date||new Date().toISOString()}(P.v??=[]).unshift({t:Date.now(),body:P.body});P.v=P.v.slice(0,15);save();
+ if(m===0){$('#st').textContent='Version saved';return}location.hash='#/read/'+P.id}
+function restore(k){if(confirm('Replace the current text with this version?')){$('#ed').innerHTML=P.v[k].body;auto()}}
+const selr=()=>{const s=getSelection();if(s.rangeCount)R=s.getRangeAt(0)};
+function ex(c,v){$('#ed').focus();if(R){const s=getSelection();s.removeAllRanges();s.addRange(R)}document.execCommand(c,false,v);auto()}
+const lnk=()=>{const u=prompt('Link address (https://...)');u&&ex('createLink',u)};
+function insVid(){const u=prompt('Paste a YouTube, Vimeo or video file link');if(!u)return;const m=u.match(/(?:youtu\.be\/|v=)([\w-]{11})/),v=u.match(/vimeo\.com\/(\d+)/);
+ ex('insertHTML',(m?`<iframe src="https://www.youtube-nocookie.com/embed/${m[1]}" allowfullscreen></iframe>`:v?`<iframe src="https://player.vimeo.com/video/${v[1]}" allowfullscreen></iframe>`:`<video controls src="${esc(u)}"></video>`)+'<p><br></p>')}
+async function insImg(i){if(i.files[0])ex('insertImage',await resize(i.files[0],1000))}
+async function cover(i){if(i.files[0]){collect();P.cover=await resize(i.files[0],900);save();route()}}
+async function imp(i){const f=i.files[0];if(!f)return;let x='';
+ if(/\.docx$/i.test(f.name)){if(!window.mammoth)return alert('The .docx reader needs an internet connection. Try a .txt file or paste your text.');x=(await mammoth.convertToHtml({arrayBuffer:await f.arrayBuffer()})).value}
+ else x=(await f.text()).split(/\n\s*\n/).map(t=>`<p>${esc(t.trim()).replace(/\n/g,'<br>')}</p>`).join('');
+ if(!$('#f-title').value)$('#f-title').value=f.name.replace(/\.\w+$/,'');ex('insertHTML',clean(x))}
+
+function music(){if(mus){mus.forEach(o=>o.stop());AC.close();mus=null;$('#mu').textContent='Ambient music';return}
+ AC=new AudioContext();const g=AC.createGain(),f=AC.createBiquadFilter();g.gain.value=.05;f.type='lowpass';f.frequency.value=700;g.connect(f);f.connect(AC.destination);
+ mus=[110,164.8,220,277.2].map((fr,i)=>{const o=AC.createOscillator(),l=AC.createOscillator(),lg=AC.createGain();o.type=i%2?'triangle':'sine';o.frequency.value=fr;l.frequency.value=.05+i*.03;lg.gain.value=3;l.connect(lg);lg.connect(o.frequency);o.connect(g);o.start();l.start();return o});$('#mu').textContent='Music on'}
+function sub(f){S.subs.push(f.e.value);save();f.reset();alert('Thanks for subscribing!');return false}
+function apply(){const s=S.site;document.documentElement.style.setProperty('--accent',s.accent);document.documentElement.style.setProperty('--hf',`'${s.font}',serif`);document.body.dataset.theme=theme()}
+function route(){speechSynthesis.cancel();window.onscroll=null;$('#pb').style.width=0;document.title=S.site.name;apply();
+ const[,r,a]=(location.hash||'#/').slice(1).split('/');
+ $('#main').innerHTML=r==='library'?lib():r==='collections'?cols():r==='about'?about():r==='read'?read(a):r==='dash'?dash():r==='edit'?editor(a):home();
+ $('#nm').textContent=S.site.name;
+ if(r==='read'&&$('.art')){const l=U.prog[a];if(l>.02&&l<.98)setTimeout(()=>{if(confirm('Continue where you left off?'))scrollTo(0,l*(document.body.scrollHeight-innerHeight))},300);
+  let t;window.onscroll=()=>{const k=scrollY/Math.max(1,document.body.scrollHeight-innerHeight);$('#pb').style.width=k*100+'%';clearTimeout(t);t=setTimeout(()=>{U.prog[a]=k;su()},500)}}
+ else scrollTo(0,0);if(r==='edit'&&$('#ed'))$('#wc').textContent=`${words(P.body)} words`}
+$('#app').innerHTML=`<header><a href="#/" id="nm" style="font:1.3rem var(--hf)"></a><span class="sp"></span><nav class="row"><a href="#/library">Library</a><a href="#/collections">Collections</a><a href="#/about">About</a><a href="#/dash">Studio</a></nav><button id="mu" onclick="music()">Ambient music</button><select aria-label="Reading theme" onchange="setTheme(this.value)"><option>light</option><option>dark</option><option>sepia</option></select></header><main id="main"></main>
+<footer><p>Get new pieces by email</p><form class="row" style="justify-content:center" onsubmit="return sub(this)"><input name="e" type="email" required placeholder="you@example.com" aria-label="Email"><button class="btn">Subscribe</button></form></footer>`;
+addEventListener('hashchange',route);route();
+</script></body></html>
