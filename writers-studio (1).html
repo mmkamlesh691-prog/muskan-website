@@ -1,0 +1,194 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Writer's Studio</title><meta name="description" content="A personal publishing house.">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;0,700;1,400&family=Playfair+Display:wght@700&family=Lora:wght@700&family=Karla:wght@400;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f4efe4;--ink:#241f1a;--acc:#0f5f66;--hl:#ffd84d;--card:#fffdf7;--head:'Newsreader'}
+[data-theme=dark]{--paper:#1b1a1f;--ink:#ece6da;--card:#26252c}
+[data-theme=sepia]{--paper:#ecdcb8;--ink:#433422;--card:#f4e8cb}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 Karla,sans-serif;background-image:radial-gradient(#8a6d3b14 1px,transparent 1px);background-size:5px 5px}
+h1,h2,h3{font-family:var(--head),serif;line-height:1.15;margin:.3em 0}h1{font-size:clamp(2.2rem,6vw,4rem)}
+a{color:var(--acc)}:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
+.nav{display:flex;flex-wrap:wrap;gap:.8rem 1.4rem;align-items:center;justify-content:space-between;padding:1rem 5vw;border-bottom:2px solid var(--ink)}
+.nav a{text-decoration:none;color:var(--ink);margin-right:1rem}.nav a[aria-current]{border-bottom:3px solid var(--hl)}
+.brand{font:700 1.4rem var(--head),serif;display:flex;gap:.5rem;align-items:center}.brand img{height:34px;border-radius:6px}
+main{max-width:1100px;margin:auto;padding:1.5rem 5vw 4rem}
+button,.btn,.btn2{font:700 1rem Karla;cursor:pointer;border-radius:999px;border:2px solid var(--ink);padding:.45rem 1.1rem;background:var(--card);color:var(--ink);text-decoration:none;display:inline-block;margin:.2rem}
+.btn{background:var(--acc);color:#fff;border-color:var(--acc)}
+input,select,textarea{font:inherit;background:var(--card);color:var(--ink);border:2px solid #0004;border-radius:8px;padding:.5rem .7rem;max-width:100%}
+textarea{width:100%;min-height:70px}label{display:block;margin:.5rem 0}
+.hand{font:600 1.8rem Caveat;color:var(--acc)}
+.hero{display:flex;flex-wrap:wrap;gap:2rem;align-items:center;justify-content:space-between}.ph{width:210px;height:210px;object-fit:cover;border-radius:50% 50% 12px 50%;border:6px solid var(--card);box-shadow:0 8px 20px #0003}
+.stack{display:flex;flex-direction:column;align-items:center;margin:2.5rem 0}
+.nb{display:block;width:min(560px,92%);margin-top:-8px;padding:1rem 1.4rem;border-radius:4px 12px 12px 4px;border-left:16px solid hsl(var(--h) 45% 28%);background:hsl(var(--h) 55% 88%);color:#2a2018;text-decoration:none;box-shadow:0 5px 0 #0002,0 12px 18px #0002;transform:rotate(var(--r)) translateX(var(--x));transition:transform .2s}
+.nb:hover,.nb:focus-visible{transform:translateX(0) rotate(0) translateY(-6px)}.nb b{font:700 1.3rem var(--head),serif;display:block}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1.4rem}.grid.list{grid-template-columns:1fr}.grid.mag{grid-template-columns:repeat(3,1fr)}.mag .card:first-child{grid-column:span 3}
+@media(max-width:700px){.grid.mag{grid-template-columns:1fr}.mag .card:first-child{grid-column:auto}}
+.card{display:flex;flex-direction:column;background:var(--card);border:2px solid var(--ink);border-radius:6px;text-decoration:none;color:var(--ink);overflow:hidden}.list .card{flex-direction:row}
+.card>div{padding:.9rem}.card .cv{aspect-ratio:16/10;width:100%;object-fit:cover;background:hsl(var(--h) 45% 70%)}.list .cv{width:180px;flex:none}
+.meta{font-size:.85rem;opacity:.75;display:flex;gap:.9rem;flex-wrap:wrap;margin:0}
+.filters{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0}
+.art{max-width:680px;margin:auto}#body{font-size:20px;line-height:1.8}#body.serif{font-family:Newsreader,serif}#body img,#body iframe{max-width:100%}#body iframe{width:100%;aspect-ratio:16/9;border:0}
+#body blockquote{border-left:5px solid var(--hl);margin:1.2rem 0;padding:.2rem 1rem;font-style:italic}
+#bar{position:fixed;top:0;left:0;height:5px;background:var(--hl);width:0;z-index:9}
+.toc{border-left:3px solid var(--hl);padding-left:1rem;font-size:.95rem}.toc a{display:block}
+.tabs{display:flex;flex-wrap:wrap;gap:.3rem}.tabs button[aria-pressed=true]{background:var(--hl);color:#241f1a}
+.tb{position:sticky;top:0;background:var(--paper);padding:.4rem 0;z-index:5}
+#ed{min-height:340px;background:var(--card);border:2px solid var(--ink);border-radius:8px;padding:1rem;font-size:18px}
+.row{display:flex;flex-wrap:wrap;gap:.5rem}.row>*{flex:1 1 150px}
+.cal{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,14px);gap:3px}.cal i{width:14px;background:#8884;border-radius:3px}.cal i.on{background:var(--acc)}
+#toast{position:fixed;bottom:1.2rem;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:.6rem 1.2rem;border-radius:999px;z-index:20}
+.pend{opacity:.6}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body><div id="bar"></div><div id="app"></div><div id="toast" role="status" hidden></div>
+<script>
+const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)];
+const E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today=()=>new Date().toISOString().slice(0,10),uid=()=>Math.random().toString(36).slice(2,9);
+const strip=h=>h.replace(/<[^>]+>/g,' '),words=h=>(strip(h).match(/\S+/g)||[]).length,rt=h=>Math.max(1,Math.round(words(h)/200));
+const hue=s=>[...String(s)].reduce((a,c)=>a+c.charCodeAt(0),0)%360,hs=s=>{let x=5381;for(const c of s)x=(x*33^c.charCodeAt(0))>>>0;return''+x};
+const MOODS=['calm','curious','nostalgic','motivated'];
+const D={cfg:{site:"Writer's Studio",name:'Your Name',tag:'Words written slowly, shared openly.',about:'Tell readers who you are and what you write. Edit this in Studio, Customize.',photo:'',logo:'',accent:'#0f5f66',font:'Newsreader',layout:'cards',theme:'light',social:'',email:'',secs:{featured:1,latest:1,mood:1,streak:1,about:1}},pw:'',subs:[],msgs:[],
+posts:[
+{id:'a1',title:'The first draft is allowed to be bad',sum:'A short note on starting before you are ready.',cat:'Essay',tags:['writing','habit'],ser:'Notes on Craft',mood:'motivated',lang:'en',status:'published',date:'2026-12-01',priv:'',feat:1,week:1,cover:'',body:'<h2>Begin badly</h2><p>Every sentence you keep was once a sentence you were afraid to write. Put down the clumsy version first.</p><h2>Then cut</h2><p>Revision is where the piece finds its shape.</p><blockquote>Write it down, then make it better.</blockquote>',cm:[],rx:{like:0,love:0,insp:0},ver:[]},
+{id:'a2',title:'Monsoon, remembered',sum:'A poem about the smell of the first rain.',cat:'Poem',tags:['rain','memory'],ser:'Poems of 2026',mood:'nostalgic',lang:'en',status:'published',date:'2026-11-18',priv:'',feat:1,week:0,cover:'',body:'<p>The road breathes out its dust,<br>and every window opens at once.</p><p>We were children then,<br>and the rain was a language we all spoke.</p>',cm:[],rx:{like:0,love:0,insp:0},ver:[]},
+{id:'a3',title:'Three trains to Udaipur',sum:'A travel diary written between stations.',cat:'Story',tags:['travel'],ser:'Travel Diaries',mood:'curious',lang:'en',status:'published',date:'2026-10-05',priv:'',feat:0,week:0,cover:'',body:'<h2>Platform 4</h2><p>The tea seller knew the timetable better than the board did.</p><h2>The window seat</h2><p>Fields, then water, then the city appearing like a rumour.</p>',cm:[],rx:{like:0,love:0,insp:0},ver:[]}],};
+const clone=o=>JSON.parse(JSON.stringify(o));
+let S=JSON.parse(localStorage.ws1||'null')||clone(D);S.cfg={...D.cfg,...S.cfg,secs:{...D.cfg.secs,...S.cfg.secs}};
+const L=JSON.parse(localStorage.ws1u||'{}');L.bm??=[];L.un??={};L.pos??={};L.rx??={};L.fs??=20;
+const save=()=>{try{localStorage.ws1=JSON.stringify(S)}catch(e){toast('Storage is full. Export a backup and use smaller images.')}},sl=()=>localStorage.ws1u=JSON.stringify(L);
+const ADM=()=>sessionStorage.adm=='1';
+function toast(t){const e=$('#toast');e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,2500)}
+const lib=u=>new Promise((r,j)=>{const s=document.createElement('script');s.src=u;s.onload=r;s.onerror=()=>j(new Error('This needs an internet connection.'));document.head.append(s)});
+const img2=(f,max=1000)=>new Promise(r=>{const i=new Image;i.onload=()=>{const k=Math.min(1,max/i.width),c=document.createElement('canvas');c.width=i.width*k;c.height=i.height*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);r(c.toDataURL('image/jpeg',.8))};i.src=URL.createObjectURL(f)});
+function clean(h){const t=document.createElement('template');t.innerHTML=h;const ok=/^(P|H2|H3|B|STRONG|I|EM|U|BLOCKQUOTE|UL|OL|LI|A|IMG|BR|DIV|SPAN|IFRAME|HR)$/;
+(function w(n){for(const c of [...n.children]){if(!ok.test(c.tagName)){/^(SCRIPT|STYLE|OBJECT|EMBED|NOSCRIPT)$/.test(c.tagName)?c.remove():(w(c),c.replaceWith(...c.childNodes));continue}
+for(const a of [...c.attributes]){const k=a.name,v=a.value,T=c.tagName;
+if(!((T=='A'&&k=='href'&&/^(https?:|mailto:|#)/i.test(v))||(T=='IMG'&&((k=='src'&&/^(data:image\/|https?:)/i.test(v))||k=='alt'))||(T=='IFRAME'&&k=='src'&&/^https:\/\/(www\.youtube\.com\/embed\/|player\.vimeo\.com\/video\/)/.test(v))))c.removeAttribute(k)}
+if(c.tagName=='A'){c.target='_blank';c.rel='noopener'}
+if(c.tagName=='IFRAME'){c.allowFullscreen=true;c.loading='lazy'}else w(c)}})(t.content);return t.innerHTML}
+const vis=()=>S.posts.filter(p=>p.status=='published'||(p.status=='scheduled'&&p.date<=today())).sort((a,b)=>b.date.localeCompare(a.date));
+let R={},F={q:'',cat:'',ser:'',yr:'',mood:'',lang:'',bm:0},T='posts',ED=null,dirtyF=0;
+function route(){const[,pg='home',id]=location.hash.split('/');R={pg,id};render();scrollTo(0,0)}
+addEventListener('hashchange',route);
+function applyCfg(){const c=S.cfg,r=document.documentElement;r.style.setProperty('--acc',c.accent);r.style.setProperty('--head',c.font);r.dataset.theme=L.th||c.theme}
+function cycleTheme(){const o=['light','dark','sepia'];L.th=o[(o.indexOf(L.th||S.cfg.theme)+1)%3];sl();applyCfg()}
+function seo(t,d){document.title=t;let m=$('meta[name=description]');m.content=d;for(const[k,v]of[['og:title',t],['og:description',d]]){let e=$(`meta[property="${k}"]`);if(!e){e=document.createElement('meta');e.setAttribute('property',k);document.head.append(e)}e.content=v}}
+let AC,mt;function toggleMusic(){if(AC){clearInterval(mt);AC.close();AC=null}else{AC=new AudioContext();const ch=[[220,277,330],[196,247,294],[175,220,262],[196,247,330]];let i=0;const g=AC.createGain();g.gain.value=.08;g.connect(AC.destination);const p=()=>ch[i++%4].forEach(f=>{const o=AC.createOscillator(),e=AC.createGain();o.frequency.value=f;e.gain.setValueAtTime(0,AC.currentTime);e.gain.linearRampToValueAtTime(1,AC.currentTime+1.5);e.gain.linearRampToValueAtTime(0,AC.currentTime+4);o.connect(e).connect(g);o.start();o.stop(AC.currentTime+4.1)});p();mt=setInterval(p,3500)}$('#mb').textContent=AC?'Music off':'Music'}
+/* ---------- views ---------- */
+const cov=p=>p.cover?`<img class="cv" loading="lazy" src="${E(p.cover)}" alt="">`:`<div class="cv" style="--h:${hue(p.title)}"></div>`;
+const card=p=>`<a class="card" href="#/read/${p.id}">${cov(p)}<div><p class="meta"><span>${E(p.cat)}</span><span>${rt(p.body)} min read</span><span>${E(p.date)}</span></p><h3>${E(p.title)}${p.priv?' (private)':''}</h3><p>${E(p.sum)}</p></div></a>`;
+const grid=a=>a.length?`<div class="grid ${{cards:'',list:'list',magazine:'mag'}[S.cfg.layout]}">${a.map(card).join('')}</div>`:'<p>No writing found yet.</p>';
+const nb=(p,i)=>`<a class="nb" href="#/read/${p.id}" style="--h:${hue(p.title)};--r:${[-2,1.5,-.8,2,-1.4][i%5]}deg;--x:${[-14,10,-4,16,-10][i%5]}px"><b>${E(p.title)}</b>${E(p.cat)}, ${E(p.date)}</a>`;
+function streak(){const s=new Set(vis().map(p=>p.date)),d=new Date();d.setDate(d.getDate()-111+(6-d.getDay()));let h='';for(let i=0;i<112;i++){const k=d.toISOString().slice(0,10);h+=`<i class="${s.has(k)?'on':''}" title="${k}"></i>`;d.setDate(d.getDate()+1)}return`<div class="cal" role="img" aria-label="Publishing calendar, last 16 weeks">${h}</div>`}
+function home(){const v=vis(),c=S.cfg,w=v.find(p=>p.week),last=L.last&&v.find(p=>p.id==L.last),s=c.secs;seo(c.site,c.tag);
+return`<section class="hero"><div><h1>${E(c.name)}</h1><p class="hand">${E(c.tag)}</p><a class="btn" href="#/library">Browse the library</a>${last?`<a class="btn2" href="#/read/${last.id}">Continue reading: ${E(last.title)}</a>`:''}</div>${c.photo?`<img class="ph" src="${E(c.photo)}" alt="${E(c.name)}">`:''}</section>
+<div class="stack" aria-label="Recent writing">${v.slice(0,5).map(nb).join('')}</div>
+${w?`<h2>Piece of the week</h2>${card(w)}`:''}
+${s.featured&&v.some(p=>p.feat)?`<h2>Featured</h2>${grid(v.filter(p=>p.feat))}`:''}
+${s.mood?`<h2>Mood shelf</h2><p>How do you feel today?</p>${MOODS.map(m=>`<button onclick="F.mood='${m}';location.hash='#/library'">${m}</button>`).join('')}`:''}
+${s.latest?`<h2>Latest writing</h2>${grid(v.slice(0,6))}`:''}
+${s.streak?`<h2>Writing streak</h2>${streak()}`:''}
+${s.about?`<h2>About me</h2><p>${E(c.about).slice(0,280)}</p><a href="#/about">More about me and contact</a>`:''}`}
+const opts=f=>[...new Set(vis().map(f).filter(Boolean))].sort();
+const sel=(k,l,o)=>`<select aria-label="${l}" onchange="F.${k}=this.value;$('#list').innerHTML=list()"><option value="">${l}: all</option>${o.map(x=>`<option ${F[k]==x?'selected':''}>${E(x)}</option>`).join('')}</select>`;
+function list(){const q=F.q.toLowerCase();return grid(vis().filter(p=>(!q||[p.title,p.sum,p.cat,p.tags.join(' '),p.priv?'':strip(p.body)].join(' ').toLowerCase().includes(q))&&(!F.cat||p.cat==F.cat)&&(!F.ser||p.ser==F.ser)&&(!F.yr||p.date.startsWith(F.yr))&&(!F.mood||p.mood==F.mood)&&(!F.lang||p.lang==F.lang)&&(!F.bm||L.bm.includes(p.id))))}
+function library(){seo('Library',S.cfg.tag);return`<h1>Library</h1><div class="filters"><input id="q" type="search" aria-label="Search" placeholder="Search title, tag, category or keyword" value="${E(F.q)}" oninput="F.q=this.value;$('#list').innerHTML=list()">${sel('cat','Category',opts(p=>p.cat))}${sel('ser','Series',opts(p=>p.ser))}${sel('yr','Year',opts(p=>p.date.slice(0,4)))}${sel('mood','Mood',MOODS)}${sel('lang','Language',opts(p=>p.lang))}<label><input type="checkbox" ${F.bm?'checked':''} onchange="F.bm=this.checked;$('#list').innerHTML=list()"> Saved only</label><button onclick="F={q:'',cat:'',ser:'',yr:'',mood:'',lang:'',bm:0};render()">Clear</button></div><div id="list">${list()}</div>`}
+function collections(){seo('Collections',S.cfg.tag);const s=opts(p=>p.ser);return`<h1>Collections</h1>${s.map(n=>`<h2>${E(n)}</h2>${grid(vis().filter(p=>p.ser==n))}`).join('')||'<p>No series yet. Add a series name when you write.</p>'}`}
+function about(){const c=S.cfg;seo('About',c.about.slice(0,150));return`<h1>About ${E(c.name)}</h1><div class="hero"><p style="max-width:560px;white-space:pre-line">${E(c.about)}</p>${c.photo?`<img class="ph" src="${E(c.photo)}" alt="">`:''}</div><p>${c.social.split('\n').filter(Boolean).map(l=>{const[n,u]=l.split('|');return/^https?:/.test(u||'')?`<a class="btn2" href="${E(u)}" target="_blank" rel="noopener">${E(n)}</a>`:''}).join('')}</p>
+<h2>Contact</h2><form onsubmit="contact(event)" style="max-width:480px"><label>Name<input name="n" required></label><label>Email<input name="e" type="email" required></label><label>Message<textarea name="m" required></textarea></label><button class="btn">Send message</button>${c.email?` <a href="mailto:${E(c.email)}">or email directly</a>`:''}</form>`}
+function contact(e){e.preventDefault();const f=new FormData(e.target);S.msgs.unshift({n:f.get('n'),e:f.get('e'),m:f.get('m'),d:today()});save();e.target.reset();toast('Message sent')}
+function subscribe(e){e.preventDefault();const m=e.target.em.value;if(!S.subs.includes(m))S.subs.push(m);save();e.target.reset();toast('You are subscribed')}
+const foot=()=>`<footer style="border-top:2px solid var(--ink);padding:1.5rem 5vw"><form onsubmit="subscribe(event)"><b>Get new writing by email</b> <input name="em" type="email" required placeholder="you@example.com" aria-label="Email"><button class="btn">Subscribe</button></form><p>${E(S.cfg.name)} ${new Date().getFullYear()}</p></footer>`;
+function read(){const p=S.posts.find(x=>x.id==R.id);if(!p||(!vis().includes(p)&&!ADM()))return'<h1>Not found</h1><a href="#/library">Back to the library</a>';
+seo(p.seo||p.title,p.seoDesc||p.sum);
+if(p.priv&&!L.un[p.id]&&!ADM())return`<div class="art"><h1>${E(p.title)}</h1><p>This piece is private. Enter the password to read it.</p><form onsubmit="unlock(event,'${p.id}')"><input name="p" type="password" aria-label="Password"><button class="btn">Unlock</button></form></div>`;
+L.last=p.id;sl();const sv=L.bm.includes(p.id),rx=p.rx||{};
+return`<article class="art"><p class="meta"><span>${E(p.cat)}</span><span>${rt(p.body)} min read</span><span>${words(p.body)} words</span><span>${E(p.date)}</span></p><h1>${E(p.title)}</h1><p class="hand">${E(p.sum)}</p>
+<div>${cov(p).replace('class="cv"','style="width:100%;border-radius:6px" class="cv"')}</div>
+<div class="tb"><button onclick="fs(-2)" aria-label="Smaller text">A-</button><button onclick="fs(2)" aria-label="Larger text">A+</button><button onclick="L.sans=!L.sans;sl();$('#body').classList.toggle('serif',!L.sans)">Serif / Sans</button><button onclick="bm('${p.id}')">${sv?'Saved':'Save for later'}</button><button onclick="listen()">Listen</button></div>
+<nav class="toc" id="toc" hidden aria-label="Contents"></nav>
+<div id="body" lang="${E(p.lang)}" class="${L.sans?'':'serif'}" style="font-size:${L.fs}px">${clean(p.body)}</div><button id="qb" class="btn" hidden onmousedown="event.preventDefault()" onclick="qcard()" style="position:fixed;bottom:1rem;right:1rem">Make quote card</button>
+<p>${p.tags.map(t=>`<span class="btn2">#${E(t)}</span>`).join('')}</p>
+<h3>React</h3>${[['like','Like'],['love','Love'],['insp','Inspiring']].map(([k,t])=>`<button onclick="react('${p.id}','${k}')">${t} ${rx[k]||0}</button>`).join('')}
+<h3>Share</h3><button onclick="share('wa','${E(p.title).replace(/'/g,'')}')">WhatsApp</button><button onclick="share('x','${E(p.title).replace(/'/g,'')}')">X</button><button onclick="share('cp')">Copy link</button>
+<h3>Comments</h3>${(p.cm||[]).filter(c=>c.ok).map(c=>`<p><b>${E(c.n)}</b>: ${E(c.t)}</p>`).join('')||'<p>No comments yet.</p>'}
+<form onsubmit="addC(event,'${p.id}')"><input name="n" required placeholder="Your name" aria-label="Name"><textarea name="t" required placeholder="Write a comment. It appears after approval."></textarea><button class="btn">Post comment</button></form></article>`}
+function unlock(e,id){e.preventDefault();const p=S.posts.find(x=>x.id==id);if(e.target.p.value==p.priv){L.un[id]=1;sl();render()}else toast('Wrong password')}
+function fs(d){L.fs=Math.max(14,Math.min(34,L.fs+d));sl();$('#body').style.fontSize=L.fs+'px'}
+function bm(id){const i=L.bm.indexOf(id);i<0?L.bm.push(id):L.bm.splice(i,1);sl();render()}
+function listen(){if(speechSynthesis.speaking){speechSynthesis.cancel();return}const u=new SpeechSynthesisUtterance($('#body').innerText);u.lang=$('#body').lang;speechSynthesis.speak(u)}
+function react(id,k){if(L.rx[id+k])return toast('Already reacted');const p=S.posts.find(x=>x.id==id);p.rx=p.rx||{};p.rx[k]=(p.rx[k]||0)+1;L.rx[id+k]=1;sl();save();render()}
+function addC(e,id){e.preventDefault();const p=S.posts.find(x=>x.id==id);(p.cm=p.cm||[]).push({id:uid(),n:e.target.n.value,t:e.target.t.value,ok:0,d:today()});save();e.target.reset();toast('Thanks. Your comment awaits approval.')}
+function share(k,t){const u=encodeURIComponent(location.href);if(k=='cp')navigator.clipboard.writeText(location.href).then(()=>toast('Link copied'));else open(k=='wa'?`https://wa.me/?text=${encodeURIComponent(t)}%20${u}`:`https://twitter.com/intent/tweet?text=${encodeURIComponent(t)}&url=${u}`)}
+function qcard(){const t=getSelection().toString().trim();if(!t)return;const c=document.createElement('canvas');c.width=c.height=1080;const x=c.getContext('2d');x.fillStyle=S.cfg.accent;x.fillRect(0,0,1080,1080);x.fillStyle='#fff';const z=t.length<200?58:40;x.font=`italic ${z}px ${S.cfg.font},serif`;x.textAlign='center';
+let ln=[],cur='';for(const w of t.split(/\s+/)){if(x.measureText(cur+' '+w).width>880){ln.push(cur);cur=w}else cur+=' '+w}ln.push(cur);const y0=540-ln.length*z*.6;ln.forEach((l,i)=>x.fillText(l.trim(),540,y0+i*z*1.3));x.font='32px Karla,sans-serif';x.fillText(S.cfg.name,540,1000);const a=document.createElement('a');a.download='quote.png';a.href=c.toDataURL();a.click()}
+addEventListener('selectionchange',()=>{const b=$('#qb'),s=getSelection();if(b)b.hidden=!(s.toString().trim()&&$('#body')?.contains(s.anchorNode))});
+function afterRead(){const h=$$('#body h2,#body h3');if(h.length>1){h.forEach((e,i)=>e.id='h'+i);$('#toc').hidden=false;$('#toc').innerHTML='<b>Contents</b>'+h.map((e,i)=>`<a href="#" onclick="event.preventDefault();$('#h${i}').scrollIntoView()">${E(e.textContent)}</a>`).join('')}
+const id=R.id;if(L.pos[id])scrollTo(0,L.pos[id]*(document.body.scrollHeight-innerHeight));}
+addEventListener('scroll',()=>{const m=document.body.scrollHeight-innerHeight,p=m>0?scrollY/m:0;$('#bar').style.width=(p*100)+'%';if(R.pg=='read'&&R.id&&$('#body')){L.pos[R.id]=p>.97?0:p;clearTimeout(addEventListener.t);addEventListener.t=setTimeout(sl,400)}});
+/* ---------- studio ---------- */
+const newPost=()=>({id:uid(),title:'',sum:'',cat:'Essay',tags:[],ser:'',mood:'calm',lang:'en',status:'draft',date:today(),priv:'',feat:0,week:0,cover:'',seo:'',seoDesc:'',body:'',cm:[],rx:{like:0,love:0,insp:0},ver:[]});
+const inp=(id,l,v,t='text',x='')=>`<label>${l}<input id="${id}" type="${t}" value="${E(v)}" oninput="dirty()" ${x}></label>`;
+function studio(){if(!S.pw)return`<h1>Create your studio password</h1><p>This lock keeps casual visitors out of the dashboard. It is not bank-grade security.</p><form onsubmit="setPw(event)"><input name="p" type="password" required minlength="4" aria-label="New password"><button class="btn">Set password</button></form>`;
+if(!ADM())return`<h1>Studio login</h1><form onsubmit="login(event)"><input name="p" type="password" aria-label="Password"><button class="btn">Enter</button></form>`;
+const tabs=[['posts','Writing'],['write','Write'],['comments','Comments'],['inbox','Inbox'],['customize','Customize'],['backup','Backup']];
+return`<h1>Studio</h1><div class="tabs">${tabs.map(([k,t])=>`<button aria-pressed="${T==k}" onclick="T='${k}';render()">${t}</button>`).join('')}<button onclick="sessionStorage.adm=0;render()">Log out</button></div>${studioTab()}`}
+function setPw(e){e.preventDefault();S.pw=hs(e.target.p.value);save();sessionStorage.adm=1;render()}
+function login(e){e.preventDefault();if(hs(e.target.p.value)==S.pw){sessionStorage.adm=1;render()}else toast('Wrong password')}
+function studioTab(){const c=S.cfg;
+if(T=='posts')return`<p><button class="btn" onclick="ED=newPost();T='write';render()">Write something new</button></p>${S.posts.map(p=>`<p><b>${E(p.title||'Untitled')}</b> <span class="meta" style="display:inline-flex">${p.status} ${E(p.date)}</span> <button onclick="ED=clone(S.posts.find(x=>x.id=='${p.id}'));T='write';render()">Edit</button> <a href="#/read/${p.id}">View</a> <button onclick="delP('${p.id}')">Delete</button></p>`).join('')}`;
+if(T=='write'){if(!ED)ED=newPost();const p=ED;return`<datalist id="cats">${['Essay','Story','Poem','Blog','Script'].map(x=>`<option>${x}</option>`).join('')}</datalist>
+${inp('f_title','Title',p.title)}<label>Summary<textarea id="f_sum" oninput="dirty()">${E(p.sum)}</textarea></label>
+<div class="row">${inp('f_cat','Category',p.cat,'text','list=cats')}${inp('f_tags','Tags, comma separated',p.tags.join(', '))}${inp('f_ser','Series',p.ser)}${inp('f_lang','Language code (en, hi, gu)',p.lang)}<label>Mood<select id="f_mood" onchange="dirty()">${MOODS.map(m=>`<option ${p.mood==m?'selected':''}>${m}</option>`).join('')}</select></label>
+<label>Status<select id="f_status" onchange="dirty()">${['draft','scheduled','published'].map(m=>`<option ${p.status==m?'selected':''}>${m}</option>`).join('')}</select></label>${inp('f_date','Publish date',p.date,'date')}${inp('f_priv','Password (leave empty if public)',p.priv)}</div>
+<div class="row">${inp('f_seo','SEO title',p.seo)}${inp('f_seod','SEO description',p.seoDesc)}</div>
+<label style="display:inline"><input type="checkbox" id="f_feat" ${p.feat?'checked':''} onchange="dirty()"> Featured</label> <label style="display:inline"><input type="checkbox" id="f_week" ${p.week?'checked':''} onchange="dirty()"> Piece of the week</label>
+<label>Cover image <input type="file" accept="image/*" onchange="cover(this)"></label><div id="cvp">${p.cover?`<img src="${E(p.cover)}" height="80" alt="">`:''}</div>
+<label>Upload a .docx, .pdf, .txt, .md or .html file into the editor <input type="file" accept=".docx,.pdf,.txt,.md,.html" onchange="importDoc(this)"></label>
+<div class="tb">${[['bold','B'],['italic','I'],['formatBlock:h2','H2'],['formatBlock:h3','H3'],['formatBlock:blockquote','Quote'],['insertUnorderedList','List'],['insertOrderedList','1.'],['link','Link'],['image','Image'],['video','Video'],['removeFormat','Clear']].map(([c,t])=>`<button onmousedown="event.preventDefault()" onclick="cmd('${c}')">${t}</button>`).join('')}<input type="file" id="imgf" accept="image/*" hidden onchange="addImg(this)"></div>
+<div id="ed" contenteditable="true" role="textbox" aria-label="Write your piece" oninput="dirty()"></div>
+<p id="wc"></p><button class="btn" onclick="saveNow()">Save</button> <span id="sv"></span>
+<h3>Version history</h3>${(p.ver||[]).map((v,i)=>`<p>${new Date(v.t).toLocaleString()} <button onclick="restore(${i})">Restore</button></p>`).join('')||'<p>Versions appear each time you press Save.</p>'}`}
+if(T=='comments'){const a=S.posts.flatMap(p=>(p.cm||[]).map(c=>({...c,pid:p.id,pt:p.title})));return a.map(c=>`<p class="${c.ok?'':'pend'}"><b>${E(c.n)}</b> on ${E(c.pt)}: ${E(c.t)} ${c.ok?'':`<button onclick="modc('${c.pid}','${c.id}',1)">Approve</button>`}<button onclick="modc('${c.pid}','${c.id}',0)">Delete</button></p>`).join('')||'<p>No comments yet.</p>'}
+if(T=='inbox')return`<h2>Subscribers (${S.subs.length})</h2><p>${S.subs.map(E).join('<br>')}</p><button onclick="dl('subscribers.csv',S.subs.join('\\n'))">Download list</button><h2>Messages</h2>${S.msgs.map(m=>`<p><b>${E(m.n)}</b> (${E(m.e)}) ${m.d}<br>${E(m.m)}</p>`).join('')||'<p>None yet.</p>'}`;
+if(T=='customize'){const f=(k,l,t='text')=>`<label>${l}<input type="${t}" value="${E(c[k])}" oninput="cf('${k}',this.value)"></label>`,s=(k,l,o)=>`<label>${l}<select onchange="cf('${k}',this.value)">${o.map(x=>`<option ${c[k]==x?'selected':''}>${x}</option>`).join('')}</select></label>`;
+return`<p>Colors, fonts and theme change instantly. Press Save changes to keep them.</p><div id="pv" style="border:2px dashed var(--acc);padding:1rem;margin:1rem 0"></div><div class="row">${f('site','Site name')}${f('name','Your name')}${f('tag','Tagline')}${f('email','Contact email','email')}${f('accent','Theme color','color')}</div>
+<label>About me<textarea oninput="cf('about',this.value)">${E(c.about)}</textarea></label><label>Social links, one per line as Name|https://link<textarea oninput="cf('social',this.value)">${E(c.social)}</textarea></label>
+<div class="row">${s('font','Heading font',['Newsreader','Playfair Display','Lora','Karla','Caveat'])}${s('layout','Layout',['cards','list','magazine'])}${s('theme','Default theme',['light','dark','sepia'])}</div>
+<label>Your photo <input type="file" accept="image/*" onchange="pic('photo',this)"></label><label>Logo <input type="file" accept="image/*" onchange="pic('logo',this)"></label>
+<p>Home sections: ${Object.keys(c.secs).map(k=>`<label style="display:inline"><input type="checkbox" ${c.secs[k]?'checked':''} onchange="S.cfg.secs.${k}=+this.checked"> ${k}</label>`).join(' ')}</p>
+<button class="btn" onclick="save();toast('Saved');CF=null">Save changes</button><button onclick="if(CF)S.cfg=CF;applyCfg();render()">Undo changes</button>`}
+return`<p><button class="btn" onclick="dl('writers-studio-backup.json',JSON.stringify(S))">Download backup</button> <label style="display:inline">Restore backup <input type="file" accept=".json" onchange="restoreB(this)"></label></p><p><button onclick="sitemap()">Download sitemap.xml</button> <button onclick="S.pw='';save();sessionStorage.adm=0;render()">Change password</button></p><p>All data is stored in this browser. Download a backup regularly.</p>`}
+let CF=null;function cf(k,v){CF=CF||clone(S.cfg);S.cfg[k]=v;applyCfg();const p=$('#pv');if(p)p.innerHTML=`<b style="font:700 1.4rem var(--head)">${E(S.cfg.site)}</b><h2>${E(S.cfg.name)}</h2><p class="hand">${E(S.cfg.tag)}</p>`}
+async function pic(k,i){if(i.files[0]){S.cfg[k]=await img2(i.files[0],k=='logo'?200:600);toast('Image added. Press Save changes.')}}
+function dl(n,t){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t]));a.download=n;a.click()}
+function restoreB(i){i.files[0].text().then(t=>{S=JSON.parse(t);save();render();toast('Backup restored')}).catch(()=>toast('That file is not a valid backup'))}
+function sitemap(){const b=prompt('Your website address, for example https://name.web.app');if(b)dl('sitemap.xml',`<?xml version="1.0"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${['home','library','collections','about'].concat(vis().map(p=>'read/'+p.id)).map(u=>`<url><loc>${E(b)}/#/${u}</loc></url>`).join('')}</urlset>`)}
+function delP(id){if(confirm('Delete this piece for good?')){S.posts=S.posts.filter(p=>p.id!=id);save();render()}}
+function modc(pid,cid,ok){const p=S.posts.find(x=>x.id==pid);p.cm=ok?p.cm.map(c=>c.id==cid?{...c,ok:1}:c):p.cm.filter(c=>c.id!=cid);save();render()}
+function dirty(){dirtyF=1;const e=$('#ed');if(e){const w=words(e.innerHTML);$('#wc').textContent=`${w} words, ${rt(e.innerHTML)} min read`}}
+function grab(){const g=i=>$('#'+i).value;Object.assign(ED,{title:g('f_title'),sum:g('f_sum'),cat:g('f_cat'),tags:g('f_tags').split(',').map(x=>x.trim()).filter(Boolean),ser:g('f_ser'),lang:g('f_lang')||'en',mood:g('f_mood'),status:g('f_status'),date:g('f_date')||today(),priv:g('f_priv'),seo:g('f_seo'),seoDesc:g('f_seod'),feat:+$('#f_feat').checked,week:+$('#f_week').checked,body:clean($('#ed').innerHTML)});
+if(ED.week)S.posts.forEach(p=>{if(p.id!=ED.id)p.week=0})}
+function upsert(){const i=S.posts.findIndex(p=>p.id==ED.id);i<0?S.posts.unshift(ED):S.posts[i]=ED;save()}
+function saveNow(){grab();ED.ver=[{t:Date.now(),body:ED.body,title:ED.title},...(ED.ver||[])].slice(0,10);upsert();dirtyF=0;$('#sv').textContent='Saved';toast('Saved as '+ED.status);render()}
+setInterval(()=>{if(dirtyF&&ED&&$('#ed')){grab();upsert();dirtyF=0;$('#sv').textContent='Autosaved '+new Date().toLocaleTimeString()}},3000);
+function restore(i){ED.body=ED.ver[i].body;$('#ed').innerHTML=ED.body;toast('Version restored. Press Save to keep it.')}
+async function cover(i){if(i.files[0]){ED.cover=await img2(i.files[0]);$('#cvp').innerHTML=`<img src="${ED.cover}" height="80" alt="">`;dirty()}}
+async function addImg(i){if(i.files[0]){$('#ed').focus();document.execCommand('insertImage',false,await img2(i.files[0]));dirty()}}
+function cmd(c){$('#ed').focus();if(c=='link'){const u=prompt('Link address (https://...)');if(u)document.execCommand('createLink',false,u)}
+else if(c=='image')$('#imgf').click();else if(c=='video'){const u=prompt('YouTube or Vimeo link'),y=(u||'').match(/(?:v=|youtu\.be\/)([\w-]{11})/),v=(u||'').match(/vimeo\.com\/(\d+)/),s=y?'https://www.youtube.com/embed/'+y[1]:v?'https://player.vimeo.com/video/'+v[1]:'';s?document.execCommand('insertHTML',false,`<iframe src="${s}"></iframe><p><br></p>`):u&&toast('Use a YouTube or Vimeo link')}
+else if(c.startsWith('formatBlock'))document.execCommand('formatBlock',false,c.split(':')[1]);else document.execCommand(c);dirty()}
+async function importDoc(i){const f=i.files[0];if(!f)return;const n=f.name.toLowerCase();let h='';try{
+if(/\.(txt|md)$/.test(n))h=(await f.text()).split(/\n{2,}/).map(t=>`<p>${E(t.trim())}</p>`).join('');
+else if(n.endsWith('.html'))h=clean(await f.text());
+else if(n.endsWith('.docx')){await lib('https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js');h=clean((await mammoth.convertToHtml({arrayBuffer:await f.arrayBuffer()})).value)}
+else if(n.endsWith('.pdf')){await lib('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js');pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';const d=await pdfjsLib.getDocument({data:await f.arrayBuffer()}).promise;for(let p=1;p<=d.numPages;p++)h+=`<p>${E((await(await d.getPage(p)).getTextContent()).items.map(x=>x.str).join(' '))}</p>`}
+}catch(e){return toast('Could not read the file: '+e.message)}
+$('#ed').innerHTML+=h;if(!$('#f_title').value)$('#f_title').value=f.name.replace(/\.\w+$/,'');dirty();toast('File added to the editor')}
+/* ---------- shell ---------- */
+function render(){applyCfg();const m={home,library,collections,read,about,studio}[R.pg]||home;
+const nav=`<header class="nav"><a href="#/home" class="brand">${S.cfg.logo?`<img src="${E(S.cfg.logo)}" alt="">`:''}<span>${E(S.cfg.site)}</span></a><nav aria-label="Main">${[['home','Home'],['library','Library'],['collections','Collections'],['about','About'],['studio','Studio']].map(([k,t])=>`<a href="#/${k}" ${R.pg==k?'aria-current="page"':''}>${t}</a>`).join('')}</nav><div><button onclick="cycleTheme()">Theme</button><button id="mb" onclick="toggleMusic()">${AC?'Music off':'Music'}</button></div></header>`;
+$('#app').innerHTML=nav+`<main id="main">${m()}</main>`+foot();
+if(R.pg=='read'&&$('#body'))afterRead();if(R.pg=='studio'&&T=='write'&&$('#ed')){$('#ed').innerHTML=ED.body;dirty()}if(R.pg=='studio'&&T=='customize')cf('site',S.cfg.site)}
+route();
+</script></body></html>
